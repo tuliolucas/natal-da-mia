@@ -127,19 +127,22 @@ footer small{display:block;margin-top:18px;color:var(--mute);opacity:.75;font-si
 @media(min-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px}.pack{grid-template-columns:1fr 1fr}}
 @media(min-width:960px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}.top{grid-template-columns:1.12fr 1fr;align-items:start;padding:20px 0 40px}.side{margin:24px 0 0;padding:0 16px 0 0}.facts{padding-top:6px}.art{-webkit-mask:linear-gradient(#000 88%,transparent),linear-gradient(90deg,transparent,#000 7% 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 88%,transparent) intersect,linear-gradient(90deg,transparent,#000 7% 93%,transparent)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#lang{position:fixed;top:12px;right:12px;z-index:50;min-height:40px;padding:0 14px;border:1.5px solid var(--gold);border-radius:20px;background:var(--deep);color:var(--gold);font-weight:600;font-size:15px;box-shadow:0 2px 8px #0006}
+#lang:hover{background:var(--pine)}
 </style></head><body>
+<button type="button" id="lang"></button>
 <header class="top">
  <div>
   <h1 class="sr">Natal na Casa da Mia</h1>
-  <img class="art" alt="Vocês estão convidados para o Natal na Casa da Mia: Aline e Henrique de gorro de Papai Noel e a Mia de tiara de rena fazendo joinha, com azevinho, luzinhas e rodelas de laranja" src="art.webp" width="1362" height="1155">
+  <img class="art" id="art" alt="" src="art.webp" width="1362" height="1155">
   <div class="facts dark">
-   <strong>Quinta, 24 de dezembro, a partir das 18h</strong>
-   <p id="place">Buscando o endereço…</p>
+   <strong data-t="when"></strong>
+   <p id="place"></p>
    <p id="count"></p>
-   <p class="links" id="links" hidden><a id="map" target="_blank" rel="noopener">Abrir no Maps</a><a id="cal" target="_blank" rel="noopener">Pôr no Google Agenda</a></p>
+   <p class="links" id="links" hidden><a id="map" target="_blank" rel="noopener" data-t="map"></a><a id="cal" target="_blank" rel="noopener" data-t="cal"></a></p>
   </div>
  </div>
- <div class="side"><aside id="rule"><button type="button" id="turkey" aria-label="Cutucar o peru"><svg viewBox="0 0 300 250" aria-hidden="true">
+ <div class="side"><aside id="rule"><button type="button" id="turkey" data-ta="poke"><svg viewBox="0 0 300 250" aria-hidden="true">
   <ellipse cx="150" cy="240" rx="112" ry="10" fill="#000" opacity=".25"/>
   <g class="tail">
    <g fill="#ecca86"><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(-75 150 150)"/><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(-25 150 150)"/><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(25 150 150)"/><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(75 150 150)"/></g>
@@ -158,175 +161,54 @@ footer small{display:block;margin-top:18px;color:var(--mute);opacity:.75;font-si
   <path d="M142 112h16l-8 13z" fill="#ecca86"/><path d="M154 118c9 4 11 18 2 24-7-5-7-16-2-24z" fill="#b8232b"/>
   <path d="M120 78c4-34 44-42 66-22 8 8 10 20 12 30l-20-8z" fill="#b8232b"/><rect x="116" y="70" width="70" height="14" rx="7" fill="#fdf4e1"/><circle cx="200" cy="90" r="9" fill="#fdf4e1"/>
  </svg></button><div>
-   <h2>Regra da casa</h2><p class="big">Cada casa leva uma comida e uma brincadeira de Natal</p>
-   <p>E brincadeira não é brincadeira: a Aline tá falando sério.</p></div>
-   <p id="says" role="status">Psiu. Eu sou o prato principal e ninguém me consultou. (Me cutuca.)</p></aside><div class="ticket"><form id="form" autocomplete="off">
-  <h3 id="ftitle">O que sua casa vai levar?</h3>
-  <label class="f" for="name">Quem vem<input id="name" type="text" maxlength="40" required placeholder="Ex.: Túlio e Edyta"></label>
-  <label class="f" for="dish">Comida (pode deixar em branco se ainda não decidiu)<input id="dish" type="text" maxlength="80" placeholder="Um prato pra dividir"></label>
-  <fieldset><legend>É</legend><div class="kinds">
-   <label><input type="radio" name="kind" value="salgado">Salgado</label>
-   <label><input type="radio" name="kind" value="doce">Doce</label>
-   <label><input type="radio" name="kind" value="bebida">Bebida</label>
-   <label><input type="radio" name="kind" value="outro">Outra coisa</label></div></fieldset>
-  <fieldset><legend>Bom saber (opcional)</legend><div class="tags" id="tags"></div></fieldset>
-  <div class="game"><label class="f" for="game">Brincadeira<input id="game" type="text" maxlength="100" placeholder="Ex.: mímica de filmes de Natal"></label>
-   <button type="button" id="idea">Sem ideia? Sorteia uma 🎲</button></div>
-  <fieldset><legend>Quantos vêm?</legend>
-   <div class="step"><span id="pl">Adultos</span><div><button type="button" id="less" aria-label="Um adulto a menos">−</button><output id="people" aria-labelledby="pl">2</output><button type="button" id="more" aria-label="Um adulto a mais">+</button></div></div>
-   <div class="step"><span id="kl">Crianças</span><div><button type="button" id="kless" aria-label="Uma criança a menos">−</button><output id="kids" aria-labelledby="kl">0</output><button type="button" id="kmore" aria-label="Uma criança a mais">+</button></div></div></fieldset>
-  <button class="go" id="go">Entrar na lista</button>
-  <button type="button" id="cancel" hidden>Deixa, fica como estava</button>
-  <button type="button" id="del" hidden>Tirar da lista</button>
+   <h2 data-t="ruleH"></h2><p class="big" data-t="ruleBig"></p>
+   <p data-t="ruleSmall"></p></div>
+   <p id="says" role="status"></p></aside><div class="ticket"><form id="form" autocomplete="off">
+  <h3 id="ftitle"></h3>
+  <label class="f" for="name"><span data-t="whoL"></span><input id="name" type="text" maxlength="40" required data-tp="whoP"></label>
+  <label class="f" for="dish"><span data-t="dishL"></span><input id="dish" type="text" maxlength="80" data-tp="dishP"></label>
+  <fieldset><legend data-t="itIs"></legend><div class="kinds">
+   <label><input type="radio" name="kind" value="salgado"><span data-t="k_salgado"></span></label>
+   <label><input type="radio" name="kind" value="doce"><span data-t="k_doce"></span></label>
+   <label><input type="radio" name="kind" value="bebida"><span data-t="k_bebida"></span></label>
+   <label><input type="radio" name="kind" value="outro"><span data-t="k_outro"></span></label></div></fieldset>
+  <fieldset><legend data-t="tagsL"></legend><div class="tags" id="tags"></div></fieldset>
+  <div class="game"><label class="f" for="game"><span data-t="gameL"></span><input id="game" type="text" maxlength="100" data-tp="gameP"></label>
+   <button type="button" id="idea"></button></div>
+  <fieldset><legend data-t="howMany"></legend>
+   <div class="step"><span id="pl" data-t="adults"></span><div><button type="button" id="less" data-ta="lessA">−</button><output id="people" aria-labelledby="pl">2</output><button type="button" id="more" data-ta="moreA">+</button></div></div>
+   <div class="step"><span id="kl" data-t="kidsL"></span><div><button type="button" id="kless" data-ta="lessK">−</button><output id="kids" aria-labelledby="kl">0</output><button type="button" id="kmore" data-ta="moreK">+</button></div></div></fieldset>
+  <button class="go" id="go"></button>
+  <button type="button" id="cancel" hidden data-t="cancel"></button>
+  <button type="button" id="del" hidden></button>
   <p id="msg" role="status"></p>
  </form></div></div>
 </header>
 
 <section id="table" class="dark">
- <h2>Quem vem</h2>
- <p class="lead" id="sum">Contando as cabeças…</p>
+ <h2 data-t="whoH"></h2>
+ <p class="lead" id="sum"></p>
  <ol id="guests"></ol>
- <h2 class="gap">Brincadeiras da noite</h2>
- <p class="lead" id="glead">Preparando a diversão…</p>
+ <h2 class="gap" data-t="gamesH"></h2>
+ <p class="lead" id="glead"></p>
  <ol id="games"></ol>
- <h2 class="gap">Na mesa até agora</h2>
- <p class="lead" id="nudge">Pondo a mesa…</p>
+ <h2 class="gap" data-t="tableH"></h2>
+ <p class="lead" id="nudge"></p>
  <div id="balance" hidden><div class="cane" aria-hidden="true"><i id="b1"></i><i id="b2"></i></div>
  <div class="ends"><span id="n1"></span><span id="n2"></span></div></div>
  <div class="cols">
-  <div><h3>Salgados</h3><ul id="salgado"></ul></div>
-  <div><h3>Doces</h3><ul id="doce"></ul></div>
-  <div><h3>Bebidas</h3><ul id="bebida"></ul></div>
-  <div><h3>Outras coisas</h3><ul id="outro"></ul></div>
+  <div><h3 data-t="c_salgado"></h3><ul id="salgado"></ul></div>
+  <div><h3 data-t="c_doce"></h3><ul id="doce"></ul></div>
+  <div><h3 data-t="c_bebida"></h3><ul id="bebida"></ul></div>
+  <div><h3 data-t="c_outro"></h3><ul id="outro"></ul></div>
  </div>
 </section>
 
 <section class="dark">
- <h2>Antes de sair de casa</h2>
- <p class="lead">Marca aqui enquanto arruma as coisas. Só você vê esta lista.</p>
+ <h2 data-t="packH"></h2>
+ <p class="lead" data-t="packLead"></p>
  <div class="pack" id="pack"></div>
 </section>
-<footer><p>Chegou, vai comendo.</p><p>Até quinta! Aline, Henrique e Mia</p><small>Página feita com carinho por Túlio e Edyta</small></footer>
+<footer><p data-t="foot1"></p><p data-t="foot2"></p><small data-t="foot3"></small></footer>
 
-<script>{
-const $=i=>document.getElementById(i),TAGS=['vegetariano','vegano','sem glúten','tem castanhas'];
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-
-// Live: a Google Apps Script that writes to a Google Sheet. Anywhere but the real site: a preview kept in this browser.
-const API='https://script.google.com/macros/s/AKfycbztk08Qdi6467h_YfPZhjx6yD6kKjDeeYxL7k-dANt2Z8O-PmlGns846w-5pI3yvAVR/exec';
-const live=location.hostname.endsWith('github.io');
-async function call(fn,arg){
-  if(!live){let r=JSON.parse(store.get('mia-demo')||'[]');
-    if(fn==='save'){if(arg.id)r=r.map(x=>x.id===arg.id?arg:x);else r.push({...arg,id:'d'+Date.now()+Math.random()})}
-    if(fn==='remove')r=r.filter(x=>x.id!==arg);
-    store.set('mia-demo',JSON.stringify(r));return r}
-  let r;try{r=await(await fetch(API,{method:'POST',body:JSON.stringify({fn,arg})})).json()}
-  catch(e){throw new Error('Não deu pra falar com a lista. Confere a internet e tenta de novo.')}
-  if(r.place)place(r.place);
-  if(!r.ok)throw new Error(r.error);return r.items}
-// The address comes from the script, so it is not written in this public file.
-function place(t){if($('place').textContent===t)return;$('place').textContent=t;const q=encodeURIComponent(t.replace('\n',', '));
-  $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.split('\n')[0].replace(/, [^,]*$/,'')+', Barcelona');
-  $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Natal na Casa da Mia')+'&dates=20261224T180000/20261224T230000&ctz=Europe/Madrid&location='+q+'&details='+encodeURIComponent('Cada casa leva uma comida e uma brincadeira de Natal. '+location.href);
-  $('links').hidden=false}
-
-const TITLE=$('ftitle').textContent;let items=[],editing=null,people=2,kids=0,busy=false,seen=null,version=0;
-const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
-const some=(n,a,b)=>n+' '+(n===1?a:b);
-$('tags').innerHTML=TAGS.map((t,i)=>`<label><input type="checkbox" id="t${i}" value="${t}">${t[0].toUpperCase()+t.slice(1)}</label>`).join('');
-const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
-const setPeople=(a,k)=>{kids=Math.min(10,Math.max(0,k));people=Math.min(10,Math.max(kids?0:1,a));$('people').textContent=people;$('kids').textContent=kids};
-$('less').onclick=()=>setPeople(people-1,kids);$('more').onclick=()=>setPeople(people+1,kids);
-$('kless').onclick=()=>setPeople(people,kids-1);$('kmore').onclick=()=>setPeople(people,kids+1);
-
-const IDEAS=['Mímica de filmes de Natal','Quem sou eu? (post-it na testa)','Desenho de olhos fechados: o Papai Noel','Stop (adedonha) natalino','Adivinha a música de Natal pelos emojis','Batata quente com prenda surpresa','Caça ao tesouro pra criançada','Imagem & Ação natalino','Quiz: quem conhece melhor a Mia?','Karaokê de músicas de Natal','Dança da cadeira natalina','Telefone sem fio de Natal'];
-let lastIdea=-1;
-$('idea').onclick=()=>{const taken=new Set(items.map(x=>x.game.toLowerCase()));const free=IDEAS.map((t,i)=>i).filter(i=>i!==lastIdea&&!taken.has(IDEAS[i].toLowerCase()));
-  lastIdea=free.length?free[Math.floor(Math.random()*free.length)]:(lastIdea+1)%IDEAS.length;$('game').value=IDEAS[lastIdea];$('idea').textContent='Outra? Sorteia de novo 🎲'};
-
-function actions(x,what){const d=el('div'),e=el('button','','Editar'),r=el('button','','Tirar');
-  e.setAttribute('aria-label','Editar '+what);r.setAttribute('aria-label','Tirar '+what);
-  e.onclick=()=>edit(x);
-  r.onclick=()=>{if(r.dataset.sure)act('save',{...x,[what===x.game?'game':'dish']:''},'Tirado da lista.');else{r.dataset.sure=1;r.textContent='Certeza? Toca de novo'}};
-  d.append(e,r);return d}
-function card(x){
-  const li=el('li','card'+(seen&&!seen.has(x.id)?' new':''));
-  li.append(el('b','',x.dish),el('span','',x.name));
-  if(x.tags.length)li.append(el('em','',x.tags.join(', ')));
-  li.append(actions(x,x.dish));return li}
-function gameCard(x){
-  const li=el('li','card'+(seen&&!seen.has(x.id)?' new':''));
-  li.append(el('b','',x.game),el('span','','Puxada por '+x.name),actions(x,x.game));return li}
-
-function draw(list){
-  items=list.map(x=>({...x,game:x.game||''}));const by=k=>items.filter(x=>x.dish&&x.kind===k),s=by('salgado').length,w=by('doce').length;
-  for(const[k,t]of[['salgado','Nada salgado ainda. O peru tá se sentindo sozinho.'],['doce','Nenhum doce ainda. Isso é grave.'],['bebida','Ninguém trouxe bebida ainda. Vai ser água de torneira?'],['outro','Gelo, copos, guardanapo, uma playlist? Coloca aqui.']]){
-    const g=by(k);$(k).replaceChildren(...(g.length?g.map(card):[el('li','none',t)]))}
-  $('balance').hidden=!(s+w);$('b1').style.width=s/(s+w||1)*100+'%';$('b2').style.width=w/(s+w||1)*100+'%';
-  $('n1').textContent=some(s,'salgado','salgados');$('n2').textContent=some(w,'doce','doces');
-  $('nudge').textContent=!(s+w)?'Nada ainda! Chega primeiro e escolhe o melhor.'
-    :!w&&s>=3?'Nenhum doce na lista ainda. Se você é formiga, a hora é agora.'
-    :w-s>1?'Muito açúcar! Um salgado salvaria a noite.'
-    :'Mesa equilibrada. Traz o que você ama.';
-  const games=items.filter(x=>x.game);
-  $('games').replaceChildren(...(games.length?games.map(gameCard):[el('li','none','Nenhuma brincadeira ainda. A Aline está de olho.')]));
-  $('glead').textContent=!games.length?'Lembra: cada casa traz uma.':`${some(games.length,'brincadeira','brincadeiras')} na programação. ${games.length>=4?'A noite vai ser longa!':'Cabe mais!'}`;
-  // one row per name; the same name twice counts once
-  const g=new Map();for(const x of items){const k=x.name.toLowerCase(),o=g.get(k);if(o){o.people=Math.max(o.people,x.people);o.kids=Math.max(o.kids,x.kids||0);if(x.dish)o.dish=1;if(x.game)o.game=1}else g.set(k,{...x,kids:x.kids||0,src:x})}
-  const all=[...g.values()],big=all.reduce((a,x)=>a+x.people,0),small=all.reduce((a,x)=>a+x.kids,0);
-  const noDish=all.filter(x=>!x.dish).length,noGame=all.filter(x=>!x.game).length;
-  $('sum').textContent=!all.length?'Ninguém na lista ainda. Coloca sua casa!'
-    :`${some(big+small,'pessoa','pessoas')} na lista${small?`: ${some(big,'adulto','adultos')} e ${some(small,'criança','crianças')}`:''}. `
-     +(noGame?`${some(noGame,'casa ainda sem brincadeira','casas ainda sem brincadeira')}. `:'')+'Toca num nome pra mudar.';
-  let n=0; // numbers count people, so the last one is the total
-  $('guests').replaceChildren(...all.map(x=>{const li=el('li'),b=el('button'),from=n+1,size=x.people+x.kids;n+=size;
-    const who=el('span','',x.name);who.append(el('small','',[x.people?some(x.people,'adulto','adultos'):'',x.kids?some(x.kids,'criança','crianças'):''].filter(Boolean).join(' e ')));
-    b.append(el('i','',size>1?from+'–'+n:from),who);
-    const miss=[!x.dish&&'falta a comida',!x.game&&'falta a brincadeira'].filter(Boolean);if(miss.length)who.append(el('em','',miss.join(' · ')));
-    b.onclick=()=>edit(x.src);li.append(b);return li}));
-  seen=new Set(items.map(x=>x.id))}
-
-function reset(){editing=null;$('form').reset();setPeople(2,0);$('ftitle').textContent=TITLE;$('go').textContent='Entrar na lista';$('cancel').hidden=$('del').hidden=true;delete $('del').dataset.sure;$('del').textContent='Tirar da lista';$('idea').textContent='Sem ideia? Sorteia uma 🎲'}
-function edit(x){editing=x.id;$('name').value=x.name;$('dish').value=x.dish;$('game').value=x.game||'';setPeople(x.people,x.kids||0);
-  document.querySelectorAll('[name=kind]').forEach(r=>r.checked=r.value===x.kind);
-  TAGS.forEach((t,i)=>$('t'+i).checked=x.tags.includes(t));
-  $('ftitle').textContent='Mudou o plano?';$('go').textContent='Salvar mudança';$('cancel').hidden=$('del').hidden=false;delete $('del').dataset.sure;$('del').textContent='Tirar da lista';say('');
-  $('form').scrollIntoView({block:'center'});$('dish').focus({preventScroll:true})}
-$('del').onclick=()=>{const d=$('del');if(d.dataset.sure)act('remove',editing,'Tirado da lista.');else{d.dataset.sure=1;d.textContent='Certeza? Toca de novo pra tirar'}};
-$('cancel').onclick=()=>{reset();say('')};
-
-async function act(fn,arg,done){
-  if(busy)return false;busy=true;version++;$('go').disabled=true;say('Um segundinho…');
-  try{draw(await call(fn,arg));if(fn==='remove'&&arg===editing)reset();say(done);return true}
-  catch(e){say(e&&e.message?e.message.replace(/^(Error|Exception): /,''):'Não salvou. Tenta de novo, por favor.',true);return false}
-  finally{busy=false;$('go').disabled=false}}
-
-$('form').onsubmit=async e=>{e.preventDefault();
-  const x={name:$('name').value.trim(),dish:$('dish').value.trim(),game:$('game').value.trim(),people,kids,kind:document.querySelector('[name=kind]:checked')?.value||'',tags:TAGS.filter((t,i)=>$('t'+i).checked)};
-  if(!x.name)return say('Falta o nome.',true);
-  if(x.dish&&!x.kind)return say('É salgado, doce, bebida ou outra coisa?',true);
-  if(editing)x.id=editing;
-  const tail=!x.game?' Não esquece da brincadeira!':!x.dish?' Falta só dizer a comida.':' Comida e brincadeira, casa nota 10!';
-  if(await act('save',x,`${x.name} na lista!${tail}`)){reset();snow()}};
-
-function snow(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  for(let i=0;i<45;i++){const f=el('i','flake'),z=4+Math.random()*9;
-    f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;--x:${Math.random()*120-60}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*.8}s`;
-    f.onanimationend=()=>f.remove();document.body.append(f)}}
-
-const LINES=['Traz salpicão. Muito salpicão. Por favor.','Uva-passa no arroz pode. Em mim, jamais.','A Mia disse que eu sou fofo. Isso não vai me salvar.','Brincadeira sugerida: esconde-esconde. Eu começo.','"Chegou, vai comendo." Começa pelo salpicão, tá?','Ano que vem eu peço pra ser vegetariano.','Para de me cutucar, eu já tô temperado.'];let said=0;
-$('turkey').onclick=()=>{$('says').textContent=LINES[said++%LINES.length];const b=$('turkey');b.classList.remove('poke');void b.offsetWidth;b.classList.add('poke')};
-
-const PACK=['Sua comida pra dividir','Sua brincadeira (e o que ela precisar: papel, caneta, prenda…)','Roupa natalina: gorro, suéter feio, chifre de rena, tudo vale','Algo pra beber, se quiser','Fome. Chegou, vai comendo'];
-let ticks=[];try{ticks=JSON.parse(store.get('mia-pack')||'[]')}catch(e){}
-$('pack').innerHTML=PACK.map((t,i)=>`<label><input type="checkbox" id="p${i}"${ticks.includes(i)?' checked':''}><span>${t}</span></label>`).join('');
-$('pack').onchange=()=>store.set('mia-pack',JSON.stringify(PACK.map((_,i)=>i).filter(i=>$('p'+i).checked)));
-
-const h=(new Date('2026-12-24T18:00:00+01:00')-Date.now())/36e5;
-$('count').textContent=h>36?`Faltam ${Math.ceil(h/24)} dias`:h>1?`Faltam ${Math.round(h)} horas`:h>-6?'Já começou! Chegou, vai comendo.':'Obrigado por virem!';
-
-async function refresh(){if(busy||document.hidden||document.querySelector('#table [data-sure]'))return;const v=version;
-  try{const r=await call('list');if(v===version&&!busy&&JSON.stringify(r)!==JSON.stringify(items)||!seen)draw(r)}
-  catch(e){if(!seen){$('nudge').textContent='A lista não carregou. Atualiza a página, por favor.';$('sum').textContent='';$('place').textContent='Pede o endereço pra Aline.'}}}
-refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
-}</script></body></html>
+<script src="app.js"></script></body></html>
