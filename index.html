@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal na Casa da Mia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Natal na Casa da Mia">
+<meta property="og:description" content="Quinta, 24 de dezembro, a partir das 18h. Cada casa leva uma comida e uma brincadeira de Natal. Conta aqui o que você vai levar!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tuliolucas.github.io/natal-da-mia/">
+<meta property="og:image" content="https://tuliolucas.github.io/natal-da-mia/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#530711">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Playball&family=Vollkorn:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--pine:#530711;--deep:#38040b;--moss:#1f4a35;--cream:#fdf4e1;--gold:#ecca86;--berry:#b8232b;--ink:#3a1219;--soft:#6b4a4f;--line:#cbb98f;--rule:#1f4a35;--shadow:#1c0206;--rowline:#7a2a35;--dash:#a0626b;--mute:#f1d9d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pine);color:var(--cream);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:hidden;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font:400 clamp(36px,5vw,50px)/1.05 Playball,cursive;color:var(--gold)}
+h3{font:700 23px/1.2 Vollkorn,serif}h3,.big,#says,output,.card b{font-variant-numeric:lining-nums!important}
+a{color:var(--gold)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.dark :focus-visible,.dark:focus-visible{outline-color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{max-width:1240px;margin:auto;display:grid}
+.art{display:block;width:100%;height:auto;aspect-ratio:1362/1155;object-fit:cover;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+.side{padding:0 16px;margin:14px 0 40px}
+.facts{display:grid;gap:4px;padding:22px 16px 0;text-align:center}
+.facts strong{font:700 clamp(19px,5.4vw,22px)/1.25 Vollkorn,serif;font-variant-numeric:lining-nums;color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.links[hidden]{display:none}#place{white-space:pre-line}.links a{padding:10px 0}
+
+/* the cream ticket: notched corners and a double rule */
+.ticket{--n:18px;background:var(--line);color:var(--ink);padding:2px;max-width:620px;margin:auto}
+.ticket,.ticket form{-webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) 0 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) 100% 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) 0 100%/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) 0 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) 100% 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) 0 100%/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) 100% 100%/51% 51% no-repeat}
+form{background:var(--cream);padding:26px clamp(18px,4vw,34px) 24px;display:grid;gap:16px}
+form h3{font-size:clamp(26px,4vw,32px);text-align:center}
+label.f{display:grid;gap:4px;font-weight:600}
+input[type=text]{width:100%;min-height:48px;padding:8px 14px;font-weight:400;background:#fff;border:1.5px solid var(--line);border-radius:8px}
+input::placeholder{color:#75806f}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0 0 4px}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kinds label,.tags label{position:relative;display:grid;place-items:center;cursor:pointer;border:1.5px solid var(--line);background:#fff}
+.kinds label{min-height:50px;border-radius:8px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags label{min-height:44px;padding:0 15px;border-radius:22px;font-size:16px}
+.kinds input,.tags input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+label:has(>input:checked){background:var(--moss);border-color:var(--moss);color:var(--cream)}
+:is(.kinds,.tags) label:has(>input:focus-visible){outline:3px solid var(--berry);outline-offset:2px}
+.game{display:grid;gap:6px}
+#idea{justify-self:start;border:1.5px dashed var(--moss);border-radius:22px;background:none;padding:0 15px;font-size:16px;font-weight:600;color:var(--moss)}
+#idea:hover{background:#efe3c6}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step+.step{margin-top:8px}.step>div{display:flex;align-items:center;gap:6px}
+.step div,.step button{flex:none}.step button{width:44px;border:1.5px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1}
+.step output{width:34px;text-align:center;font:700 23px Vollkorn,serif}
+.go{border:0;border-radius:8px;min-height:54px;background:var(--berry);color:#fff;font-weight:600;font-size:19px}
+.go:hover{background:#9c1a22}.go:disabled{opacity:.6;cursor:wait}
+#cancel,#del{border:0;background:none;text-decoration:underline}
+#del{color:#a3161e}#msg{text-align:center;font-weight:500}#msg:empty{display:none}#msg.bad{color:#a3161e}
+
+section{padding:clamp(44px,6vw,76px) max(16px,calc((100vw - 1208px)/2))}
+#table{background:var(--deep)}
+.lead{font-size:19px;margin-top:8px;max-width:60ch}
+.cane{display:flex;height:30px;margin:22px 0 6px;border-radius:15px;overflow:hidden;background:var(--moss)}
+.cane i{transition:width .5s}
+.cane i:first-child{background:var(--gold)}
+.cane i:last-child{background:repeating-linear-gradient(115deg,#fff 0 13px,var(--berry) 13px 26px)}
+.ends{display:flex;justify-content:space-between;font-weight:600}
+.cols{display:grid;gap:34px;margin-top:34px}
+.cols h3{color:var(--gold);display:flex;justify-content:space-between;border-bottom:1px solid var(--gold);padding-bottom:8px}
+.cols ul,#games{display:grid;gap:10px;margin-top:14px}
+/* folded place cards */
+.card{background:linear-gradient(#e9dcbd 0 9px,var(--cream) 9px);color:var(--ink);border-radius:4px;padding:20px 16px 12px;box-shadow:0 5px 0 var(--shadow)}
+.card b{display:block;font:700 20px/1.25 Vollkorn,serif;overflow-wrap:anywhere}
+.cols>div,#games{counter-reset:dish}.card{counter-increment:dish}.card b::before{content:counter(dish) ". ";color:var(--berry)}
+.card span{color:var(--soft);overflow-wrap:anywhere}
+.card em{display:block;font-style:normal;font-size:15px;font-weight:600;color:#8f1c23;margin-top:2px}
+.card div{display:flex;gap:18px}.card button{border:0;background:none;padding:0;text-decoration:underline;font-weight:600}
+#games{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+#games .card{background:linear-gradient(var(--berry) 0 9px,var(--cream) 9px)}
+#games .card b::before{content:"🎲 ";color:inherit}
+#guests{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 26px}
+#guests button{width:100%;min-height:58px;display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid var(--rowline);background:none;padding:8px 0;font-weight:600;font-size:18px;text-align:left}
+#guests button:hover{background:var(--pine)}#guests i{flex:none;min-width:46px;font:700 23px/1 Vollkorn,serif;font-variant-numeric:lining-nums;color:var(--gold)}
+#guests span{overflow-wrap:anywhere}#guests span small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+#guests em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--gold)}.gap{margin-top:60px}
+.card.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8) rotate(-3deg)}60%{transform:scale(1.04) rotate(1deg)}}
+.none{border:1.5px dashed var(--dash);border-radius:4px;padding:18px 16px;color:var(--mute)}
+
+/* the nervous turkey */
+#rule{background:var(--rule);color:#fff;border-radius:10px;margin:0 auto 18px;max-width:620px;padding:16px 20px;display:grid;grid-template-columns:clamp(110px,31vw,146px) 1fr;gap:18px;align-items:center;text-align:left}
+#rule svg{width:100%;display:block;overflow:visible}
+#turkey{border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}#turkey:focus-visible{outline-color:#fff}
+#says{grid-column:1/-1;position:relative;background:var(--cream);color:var(--ink);border-radius:12px;padding:11px 16px;font:700 19px/1.3 Vollkorn,serif}
+#says::before{content:"";position:absolute;left:48px;top:-11px;border:solid transparent;border-width:0 10px 12px;border-bottom-color:var(--cream)}
+#turkey svg{animation:shiver 4s infinite;transform-origin:50% 95%}
+.tail{transform-origin:150px 150px;animation:fan 4s infinite}
+.look{animation:look 6s infinite}.eyes{transform-origin:150px 100px;animation:blink 5s infinite}
+.wl{transform-origin:96px 160px}.wr{transform-origin:204px 160px}
+@keyframes shiver{0%,60%,76%,100%{transform:none}62%,66%,70%,74%{transform:translateX(-2px)}64%,68%,72%{transform:translateX(2px)}}
+@keyframes fan{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes look{0%,40%{transform:translateX(-4px)}46%,62%{transform:translateX(5px)}68%,100%{transform:none}}
+@keyframes blink{0%,80%,86%,100%{transform:none}83%{transform:scaleY(.1)}}
+#turkey.poke svg{animation:jump .5s}#turkey.poke .wl{animation:flapl .5s}#turkey.poke .wr{animation:flapr .5s}#turkey.poke .tail{animation:boom .5s}
+@keyframes jump{35%{transform:translateY(-16px) rotate(-4deg)}70%{transform:rotate(3deg)}}
+@keyframes flapl{30%,70%{transform:rotate(28deg)}50%{transform:rotate(8deg)}}
+@keyframes flapr{30%,70%{transform:rotate(-28deg)}50%{transform:rotate(-8deg)}}
+@keyframes boom{40%{transform:scale(1.15)}}
+#rule h2{color:#fff;font-size:34px}
+#rule .big{font:700 20px/1.25 Vollkorn,serif;margin:5px 0 3px}
+.pack{display:grid;gap:0 44px;margin-top:20px}
+.pack label{display:flex;gap:14px;align-items:center;min-height:62px;padding:10px 0;border-bottom:1px solid var(--rowline);cursor:pointer;background:none!important;color:inherit!important}
+.pack input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--gold)}
+.pack input:checked+span{text-decoration:line-through;opacity:.7}
+footer{background:var(--deep);text-align:center;padding:40px 16px 52px}
+footer p:first-child{font:400 36px/1.1 Playball,cursive;color:var(--gold);margin-bottom:8px}
+footer small{display:block;margin-top:18px;color:var(--mute);opacity:.75;font-size:14px}
+.flake{position:fixed;top:-20px;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh)}}
+@media(min-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px}.pack{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}.top{grid-template-columns:1.12fr 1fr;align-items:start;padding:20px 0 40px}.side{margin:24px 0 0;padding:0 16px 0 0}.facts{padding-top:6px}.art{-webkit-mask:linear-gradient(#000 88%,transparent),linear-gradient(90deg,transparent,#000 7% 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 88%,transparent) intersect,linear-gradient(90deg,transparent,#000 7% 93%,transparent)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top">
+ <div>
+  <h1 class="sr">Natal na Casa da Mia</h1>
+  <img class="art" alt="Vocês estão convidados para o Natal na Casa da Mia: Aline e Henrique de gorro de Papai Noel e a Mia de tiara de rena fazendo joinha, com azevinho, luzinhas e rodelas de laranja" src="art.webp" width="1362" height="1155">
+  <div class="facts dark">
+   <strong>Quinta, 24 de dezembro, a partir das 18h</strong>
+   <p id="place">Buscando o endereço…</p>
+   <p id="count"></p>
+   <p class="links" id="links" hidden><a id="map" target="_blank" rel="noopener">Abrir no Maps</a><a id="cal" target="_blank" rel="noopener">Pôr no Google Agenda</a></p>
+  </div>
+ </div>
+ <div class="side"><aside id="rule"><button type="button" id="turkey" aria-label="Cutucar o peru"><svg viewBox="0 0 300 250" aria-hidden="true">
+  <ellipse cx="150" cy="240" rx="112" ry="10" fill="#000" opacity=".25"/>
+  <g class="tail">
+   <g fill="#ecca86"><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(-75 150 150)"/><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(-25 150 150)"/><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(25 150 150)"/><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(75 150 150)"/></g>
+   <g fill="#b8232b"><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(-50 150 150)"/><ellipse cx="150" cy="66" rx="22" ry="80"/><ellipse cx="150" cy="66" rx="22" ry="80" transform="rotate(50 150 150)"/></g>
+   <g fill="#fdf4e1" opacity=".9"><circle cx="150" cy="16" r="7" transform="rotate(-75 150 150)"/><circle cx="150" cy="16" r="7" transform="rotate(-25 150 150)"/><circle cx="150" cy="16" r="7" transform="rotate(25 150 150)"/><circle cx="150" cy="16" r="7" transform="rotate(75 150 150)"/></g>
+   <g fill="#ecca86"><circle cx="150" cy="16" r="6" transform="rotate(-50 150 150)"/><circle cx="150" cy="16" r="6"/><circle cx="150" cy="16" r="6" transform="rotate(50 150 150)"/></g>
+  </g>
+  <path d="M134 222v14m-8 0h16M166 222v14m-8 0h16" stroke="#ecca86" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="150" cy="170" rx="70" ry="60" fill="#6b3a20"/><ellipse cx="150" cy="186" rx="44" ry="38" fill="#9a5a32"/>
+  <path d="M128 188q22 14 44 0" stroke="#6b3a20" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path class="wl" d="M96 150c-24 6-30 36-14 50 10-6 20-22 14-50z" fill="#4f2a16"/>
+  <path class="wr" d="M204 150c24 6 30 36 14 50-10-6-20-22-14-50z" fill="#4f2a16"/>
+  <ellipse cx="150" cy="104" rx="32" ry="36" fill="#7d4426"/>
+  <g class="eyes"><circle cx="137" cy="100" r="10" fill="#fff"/><circle cx="163" cy="100" r="10" fill="#fff"/><g class="look"><circle cx="137" cy="101" r="5" fill="#173324"/><circle cx="163" cy="101" r="5" fill="#173324"/></g></g>
+  <path d="M128 86l14 4M172 86l-14 4" stroke="#3a1d0e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M142 112h16l-8 13z" fill="#ecca86"/><path d="M154 118c9 4 11 18 2 24-7-5-7-16-2-24z" fill="#b8232b"/>
+  <path d="M120 78c4-34 44-42 66-22 8 8 10 20 12 30l-20-8z" fill="#b8232b"/><rect x="116" y="70" width="70" height="14" rx="7" fill="#fdf4e1"/><circle cx="200" cy="90" r="9" fill="#fdf4e1"/>
+ </svg></button><div>
+   <h2>Regra da casa</h2><p class="big">Cada casa leva uma comida e uma brincadeira de Natal</p>
+   <p>E brincadeira não é brincadeira: a Aline tá falando sério.</p></div>
+   <p id="says" role="status">Psiu. Eu sou o prato principal e ninguém me consultou. (Me cutuca.)</p></aside><div class="ticket"><form id="form" autocomplete="off">
+  <h3 id="ftitle">O que sua casa vai levar?</h3>
+  <label class="f" for="name">Quem vem<input id="name" type="text" maxlength="40" required placeholder="Ex.: Fernando e Natália"></label>
+  <label class="f" for="dish">Comida (pode deixar em branco se ainda não decidiu)<input id="dish" type="text" maxlength="80" placeholder="Um prato pra dividir"></label>
+  <fieldset><legend>É</legend><div class="kinds">
+   <label><input type="radio" name="kind" value="salgado">Salgado</label>
+   <label><input type="radio" name="kind" value="doce">Doce</label>
+   <label><input type="radio" name="kind" value="bebida">Bebida</label>
+   <label><input type="radio" name="kind" value="outro">Outra coisa</label></div></fieldset>
+  <fieldset><legend>Bom saber (opcional)</legend><div class="tags" id="tags"></div></fieldset>
+  <div class="game"><label class="f" for="game">Brincadeira<input id="game" type="text" maxlength="100" placeholder="Ex.: mímica de filmes de Natal"></label>
+   <button type="button" id="idea">Sem ideia? Sorteia uma 🎲</button></div>
+  <fieldset><legend>Quantos vêm?</legend>
+   <div class="step"><span id="pl">Adultos</span><div><button type="button" id="less" aria-label="Um adulto a menos">−</button><output id="people" aria-labelledby="pl">2</output><button type="button" id="more" aria-label="Um adulto a mais">+</button></div></div>
+   <div class="step"><span id="kl">Crianças</span><div><button type="button" id="kless" aria-label="Uma criança a menos">−</button><output id="kids" aria-labelledby="kl">0</output><button type="button" id="kmore" aria-label="Uma criança a mais">+</button></div></div></fieldset>
+  <button class="go" id="go">Entrar na lista</button>
+  <button type="button" id="cancel" hidden>Deixa, fica como estava</button>
+  <button type="button" id="del" hidden>Tirar da lista</button>
+  <p id="msg" role="status"></p>
+ </form></div></div>
+</header>
+
+<section id="table" class="dark">
+ <h2>Quem vem</h2>
+ <p class="lead" id="sum">Contando as cabeças…</p>
+ <ol id="guests"></ol>
+ <h2 class="gap">Brincadeiras da noite</h2>
+ <p class="lead" id="glead">Preparando a diversão…</p>
+ <ol id="games"></ol>
+ <h2 class="gap">Na mesa até agora</h2>
+ <p class="lead" id="nudge">Pondo a mesa…</p>
+ <div id="balance" hidden><div class="cane" aria-hidden="true"><i id="b1"></i><i id="b2"></i></div>
+ <div class="ends"><span id="n1"></span><span id="n2"></span></div></div>
+ <div class="cols">
+  <div><h3>Salgados</h3><ul id="salgado"></ul></div>
+  <div><h3>Doces</h3><ul id="doce"></ul></div>
+  <div><h3>Bebidas</h3><ul id="bebida"></ul></div>
+  <div><h3>Outras coisas</h3><ul id="outro"></ul></div>
+ </div>
+</section>
+
+<section class="dark">
+ <h2>Antes de sair de casa</h2>
+ <p class="lead">Marca aqui enquanto arruma as coisas. Só você vê esta lista.</p>
+ <div class="pack" id="pack"></div>
+</section>
+<footer><p>Chegou, vai comendo.</p><p>Até quinta! Aline, Henrique e Mia</p><small>Página feita com carinho por Túlio e Edyta</small></footer>
+
+<script>{
+const $=i=>document.getElementById(i),TAGS=['vegetariano','vegano','sem glúten','tem castanhas'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// Live: a Google Apps Script that writes to a Google Sheet. Anywhere but the real site: a preview kept in this browser.
+const API='__API__';
+const live=location.hostname.endsWith('github.io');
+async function call(fn,arg){
+  if(!live){let r=JSON.parse(store.get('mia-demo')||'[]');
+    if(fn==='save'){if(arg.id)r=r.map(x=>x.id===arg.id?arg:x);else r.push({...arg,id:'d'+Date.now()+Math.random()})}
+    if(fn==='remove')r=r.filter(x=>x.id!==arg);
+    store.set('mia-demo',JSON.stringify(r));return r}
+  let r;try{r=await(await fetch(API,{method:'POST',body:JSON.stringify({fn,arg})})).json()}
+  catch(e){throw new Error('Não deu pra falar com a lista. Confere a internet e tenta de novo.')}
+  if(r.place)place(r.place);
+  if(!r.ok)throw new Error(r.error);return r.items}
+// The address comes from the script, so it is not written in this public file.
+function place(t){if($('place').textContent===t)return;$('place').textContent=t;const q=encodeURIComponent(t.replace('\n',', '));
+  $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.split('\n')[0].replace(/, [^,]*$/,'')+', Barcelona');
+  $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Natal na Casa da Mia')+'&dates=20261224T180000/20261224T230000&ctz=Europe/Madrid&location='+q+'&details='+encodeURIComponent('Cada casa leva uma comida e uma brincadeira de Natal. '+location.href);
+  $('links').hidden=false}
+
+const TITLE=$('ftitle').textContent;let items=[],editing=null,people=2,kids=0,busy=false,seen=null,version=0;
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const some=(n,a,b)=>n+' '+(n===1?a:b);
+$('tags').innerHTML=TAGS.map((t,i)=>`<label><input type="checkbox" id="t${i}" value="${t}">${t[0].toUpperCase()+t.slice(1)}</label>`).join('');
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const setPeople=(a,k)=>{kids=Math.min(10,Math.max(0,k));people=Math.min(10,Math.max(kids?0:1,a));$('people').textContent=people;$('kids').textContent=kids};
+$('less').onclick=()=>setPeople(people-1,kids);$('more').onclick=()=>setPeople(people+1,kids);
+$('kless').onclick=()=>setPeople(people,kids-1);$('kmore').onclick=()=>setPeople(people,kids+1);
+
+const IDEAS=['Mímica de filmes de Natal','Quem sou eu? (post-it na testa)','Desenho de olhos fechados: o Papai Noel','Stop (adedonha) natalino','Adivinha a música de Natal pelos emojis','Batata quente com prenda surpresa','Caça ao tesouro pra criançada','Imagem & Ação natalino','Quiz: quem conhece melhor a Mia?','Karaokê de músicas de Natal','Dança da cadeira natalina','Telefone sem fio de Natal'];
+let lastIdea=-1;
+$('idea').onclick=()=>{const taken=new Set(items.map(x=>x.game.toLowerCase()));const free=IDEAS.map((t,i)=>i).filter(i=>i!==lastIdea&&!taken.has(IDEAS[i].toLowerCase()));
+  lastIdea=free.length?free[Math.floor(Math.random()*free.length)]:(lastIdea+1)%IDEAS.length;$('game').value=IDEAS[lastIdea];$('idea').textContent='Outra? Sorteia de novo 🎲'};
+
+function actions(x,what){const d=el('div'),e=el('button','','Editar'),r=el('button','','Tirar');
+  e.setAttribute('aria-label','Editar '+what);r.setAttribute('aria-label','Tirar '+what);
+  e.onclick=()=>edit(x);
+  r.onclick=()=>{if(r.dataset.sure)act('save',{...x,[what===x.game?'game':'dish']:''},'Tirado da lista.');else{r.dataset.sure=1;r.textContent='Certeza? Toca de novo'}};
+  d.append(e,r);return d}
+function card(x){
+  const li=el('li','card'+(seen&&!seen.has(x.id)?' new':''));
+  li.append(el('b','',x.dish),el('span','',x.name));
+  if(x.tags.length)li.append(el('em','',x.tags.join(', ')));
+  li.append(actions(x,x.dish));return li}
+function gameCard(x){
+  const li=el('li','card'+(seen&&!seen.has(x.id)?' new':''));
+  li.append(el('b','',x.game),el('span','','Puxada por '+x.name),actions(x,x.game));return li}
+
+function draw(list){
+  items=list.map(x=>({...x,game:x.game||''}));const by=k=>items.filter(x=>x.dish&&x.kind===k),s=by('salgado').length,w=by('doce').length;
+  for(const[k,t]of[['salgado','Nada salgado ainda. O peru tá se sentindo sozinho.'],['doce','Nenhum doce ainda. Isso é grave.'],['bebida','Ninguém trouxe bebida ainda. Vai ser água de torneira?'],['outro','Gelo, copos, guardanapo, uma playlist? Coloca aqui.']]){
+    const g=by(k);$(k).replaceChildren(...(g.length?g.map(card):[el('li','none',t)]))}
+  $('balance').hidden=!(s+w);$('b1').style.width=s/(s+w||1)*100+'%';$('b2').style.width=w/(s+w||1)*100+'%';
+  $('n1').textContent=some(s,'salgado','salgados');$('n2').textContent=some(w,'doce','doces');
+  $('nudge').textContent=!(s+w)?'Nada ainda! Chega primeiro e escolhe o melhor.'
+    :!w&&s>=3?'Nenhum doce na lista ainda. Se você é formiga, a hora é agora.'
+    :w-s>1?'Muito açúcar! Um salgado salvaria a noite.'
+    :'Mesa equilibrada. Traz o que você ama.';
+  const games=items.filter(x=>x.game);
+  $('games').replaceChildren(...(games.length?games.map(gameCard):[el('li','none','Nenhuma brincadeira ainda. A Aline está de olho.')]));
+  $('glead').textContent=!games.length?'Lembra: cada casa traz uma.':`${some(games.length,'brincadeira','brincadeiras')} na programação. ${games.length>=4?'A noite vai ser longa!':'Cabe mais!'}`;
+  // one row per name; the same name twice counts once
+  const g=new Map();for(const x of items){const k=x.name.toLowerCase(),o=g.get(k);if(o){o.people=Math.max(o.people,x.people);o.kids=Math.max(o.kids,x.kids||0);if(x.dish)o.dish=1;if(x.game)o.game=1}else g.set(k,{...x,kids:x.kids||0,src:x})}
+  const all=[...g.values()],big=all.reduce((a,x)=>a+x.people,0),small=all.reduce((a,x)=>a+x.kids,0);
+  const noDish=all.filter(x=>!x.dish).length,noGame=all.filter(x=>!x.game).length;
+  $('sum').textContent=!all.length?'Ninguém na lista ainda. Coloca sua casa!'
+    :`${some(big+small,'pessoa','pessoas')} na lista${small?`: ${some(big,'adulto','adultos')} e ${some(small,'criança','crianças')}`:''}. `
+     +(noGame?`${some(noGame,'casa ainda sem brincadeira','casas ainda sem brincadeira')}. `:'')+'Toca num nome pra mudar.';
+  let n=0; // numbers count people, so the last one is the total
+  $('guests').replaceChildren(...all.map(x=>{const li=el('li'),b=el('button'),from=n+1,size=x.people+x.kids;n+=size;
+    const who=el('span','',x.name);who.append(el('small','',[x.people?some(x.people,'adulto','adultos'):'',x.kids?some(x.kids,'criança','crianças'):''].filter(Boolean).join(' e ')));
+    b.append(el('i','',size>1?from+'–'+n:from),who);
+    const miss=[!x.dish&&'falta a comida',!x.game&&'falta a brincadeira'].filter(Boolean);if(miss.length)who.append(el('em','',miss.join(' · ')));
+    b.onclick=()=>edit(x.src);li.append(b);return li}));
+  seen=new Set(items.map(x=>x.id))}
+
+function reset(){editing=null;$('form').reset();setPeople(2,0);$('ftitle').textContent=TITLE;$('go').textContent='Entrar na lista';$('cancel').hidden=$('del').hidden=true;delete $('del').dataset.sure;$('del').textContent='Tirar da lista';$('idea').textContent='Sem ideia? Sorteia uma 🎲'}
+function edit(x){editing=x.id;$('name').value=x.name;$('dish').value=x.dish;$('game').value=x.game||'';setPeople(x.people,x.kids||0);
+  document.querySelectorAll('[name=kind]').forEach(r=>r.checked=r.value===x.kind);
+  TAGS.forEach((t,i)=>$('t'+i).checked=x.tags.includes(t));
+  $('ftitle').textContent='Mudou o plano?';$('go').textContent='Salvar mudança';$('cancel').hidden=$('del').hidden=false;delete $('del').dataset.sure;$('del').textContent='Tirar da lista';say('');
+  $('form').scrollIntoView({block:'center'});$('dish').focus({preventScroll:true})}
+$('del').onclick=()=>{const d=$('del');if(d.dataset.sure)act('remove',editing,'Tirado da lista.');else{d.dataset.sure=1;d.textContent='Certeza? Toca de novo pra tirar'}};
+$('cancel').onclick=()=>{reset();say('')};
+
+async function act(fn,arg,done){
+  if(busy)return false;busy=true;version++;$('go').disabled=true;say('Um segundinho…');
+  try{draw(await call(fn,arg));if(fn==='remove'&&arg===editing)reset();say(done);return true}
+  catch(e){say(e&&e.message?e.message.replace(/^(Error|Exception): /,''):'Não salvou. Tenta de novo, por favor.',true);return false}
+  finally{busy=false;$('go').disabled=false}}
+
+$('form').onsubmit=async e=>{e.preventDefault();
+  const x={name:$('name').value.trim(),dish:$('dish').value.trim(),game:$('game').value.trim(),people,kids,kind:document.querySelector('[name=kind]:checked')?.value||'',tags:TAGS.filter((t,i)=>$('t'+i).checked)};
+  if(!x.name)return say('Falta o nome.',true);
+  if(x.dish&&!x.kind)return say('É salgado, doce, bebida ou outra coisa?',true);
+  if(editing)x.id=editing;
+  const tail=!x.game?' Não esquece da brincadeira!':!x.dish?' Falta só dizer a comida.':' Comida e brincadeira, casa nota 10!';
+  if(await act('save',x,`${x.name} na lista!${tail}`)){reset();snow()}};
+
+function snow(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<45;i++){const f=el('i','flake'),z=4+Math.random()*9;
+    f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;--x:${Math.random()*120-60}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*.8}s`;
+    f.onanimationend=()=>f.remove();document.body.append(f)}}
+
+const LINES=['Traz salpicão. Muito salpicão. Por favor.','Uva-passa no arroz pode. Em mim, jamais.','A Mia disse que eu sou fofo. Isso não vai me salvar.','Brincadeira sugerida: esconde-esconde. Eu começo.','"Chegou, vai comendo." Começa pelo salpicão, tá?','Ano que vem eu peço pra ser vegetariano.','Para de me cutucar, eu já tô temperado.'];let said=0;
+$('turkey').onclick=()=>{$('says').textContent=LINES[said++%LINES.length];const b=$('turkey');b.classList.remove('poke');void b.offsetWidth;b.classList.add('poke')};
+
+const PACK=['Sua comida pra dividir','Sua brincadeira (e o que ela precisar: papel, caneta, prenda…)','Roupa natalina: gorro, suéter feio, chifre de rena, tudo vale','Algo pra beber, se quiser','Fome. Chegou, vai comendo'];
+let ticks=[];try{ticks=JSON.parse(store.get('mia-pack')||'[]')}catch(e){}
+$('pack').innerHTML=PACK.map((t,i)=>`<label><input type="checkbox" id="p${i}"${ticks.includes(i)?' checked':''}><span>${t}</span></label>`).join('');
+$('pack').onchange=()=>store.set('mia-pack',JSON.stringify(PACK.map((_,i)=>i).filter(i=>$('p'+i).checked)));
+
+const h=(new Date('2026-12-24T18:00:00+01:00')-Date.now())/36e5;
+$('count').textContent=h>36?`Faltam ${Math.ceil(h/24)} dias`:h>1?`Faltam ${Math.round(h)} horas`:h>-6?'Já começou! Chegou, vai comendo.':'Obrigado por virem!';
+
+async function refresh(){if(busy||document.hidden||document.querySelector('#table [data-sure]'))return;const v=version;
+  try{const r=await call('list');if(v===version&&!busy&&JSON.stringify(r)!==JSON.stringify(items)||!seen)draw(r)}
+  catch(e){if(!seen){$('nudge').textContent='A lista não carregou. Atualiza a página, por favor.';$('sum').textContent='';$('place').textContent='Pede o endereço pra Aline.'}}}
+refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
+}</script></body></html>
