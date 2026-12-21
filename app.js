@@ -6,7 +6,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const TAGS=['vegetariano','vegano','sem glúten','tem castanhas'];
 const L={
 pt:{
-  lang:'🇬🇧 English',langA:'Switch to English',
+  lang:'English',flag:'gb',langA:'Switch to English',
   art:'Vocês estão convidados para o Natal na Casa da Mia: Aline e Henrique de gorro de Papai Noel e a Mia de tiara de rena fazendo joinha, com azevinho, luzinhas e rodelas de laranja',
   when:'Quinta, 24 de dezembro, a partir das 18h',findPlace:'Buscando o endereço…',askPlace:'Pede o endereço pra Aline.',map:'Abrir no Maps',cal:'Pôr no Google Agenda',
   calText:'Cada casa leva uma comida e uma brincadeira de Natal. ',
@@ -35,7 +35,7 @@ pt:{
   days:d=>`Faltam ${d} dias`,hours:h=>`Faltam ${h} horas`,now:'Já começou! Chegou, vai comendo.',after:'Obrigado por virem!',
   foot1:'Chegou, vai comendo.',foot2:'Até quinta! Aline, Henrique e Mia',foot3:'Página feita com carinho por Túlio e Edyta'},
 en:{
-  lang:'🇧🇷 Português',langA:'Mudar para português',
+  lang:'Português',flag:'br',langA:'Mudar para português',
   art:"You're invited to Christmas at Mia's house: Aline and Henrique in Santa hats and Mia in a reindeer headband giving a thumbs up, framed by holly, fairy lights and orange slices",
   when:'Thursday 24 December, from 18:00',findPlace:'Finding the address…',askPlace:'Ask Aline for the address.',map:'Open in Maps',cal:'Add to Google Calendar',
   calText:'Every household brings one dish and one Christmas game. ',
@@ -64,6 +64,9 @@ en:{
   days:d=>`${d} days to go`,hours:h=>`${h} hours to go`,now:"It's happening now! Start eating.",after:'Thanks for coming!',
   foot1:'Just arrived? Start eating.',foot2:'See you Thursday! Aline, Henrique and Mia',foot3:'Page made with love by Túlio and Edyta'}};
 
+const FLAGS={
+  gb:'<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fs"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ft"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fs)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ft)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+  br:'<svg viewBox="0 0 60 42" aria-hidden="true"><path d="M0 0h60v42H0z" fill="#009c3b"/><path d="M30 5l25 16-25 16L5 21z" fill="#ffdf00"/><circle cx="30" cy="21" r="9" fill="#002776"/><path d="M21.4 19.2q9-2.6 17.4 3.4" stroke="#fff" stroke-width="1.6" fill="none"/></svg>'};
 let lang=store.get('mia-lang')||(/^pt/i.test(navigator.language||'')?'pt':'en');
 const T=()=>L[lang];
 
@@ -100,7 +103,7 @@ function apply(){const t=T();document.documentElement.lang=lang==='pt'?'pt-BR':'
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t[e.dataset.tp]);
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ta]));
-  $('art').alt=t.art;$('lang').textContent=t.lang;$('lang').setAttribute('aria-label',t.langA);
+  $('art').alt=t.art;$('lang').innerHTML=FLAGS[t.flag]+'<span>'+t.lang+'</span>';$('lang').setAttribute('aria-label',t.langA);
   const on=TAGS.filter((_,i)=>$('t'+i)?.checked);
   $('tags').innerHTML=TAGS.map((v,i)=>`<label><input type="checkbox" id="t${i}" value="${v}"${on.includes(v)?' checked':''}>${t.tags[v]}</label>`).join('');
   $('says').textContent=t.says0;formTexts();
