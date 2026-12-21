@@ -6,7 +6,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const TAGS=['vegetariano','vegano','sem glúten','tem castanhas'];
 const L={
 pt:{
-  lang:'English',langA:'Switch to English',
+  lang:'🇬🇧 English',langA:'Switch to English',
   art:'Vocês estão convidados para o Natal na Casa da Mia: Aline e Henrique de gorro de Papai Noel e a Mia de tiara de rena fazendo joinha, com azevinho, luzinhas e rodelas de laranja',
   when:'Quinta, 24 de dezembro, a partir das 18h',findPlace:'Buscando o endereço…',askPlace:'Pede o endereço pra Aline.',map:'Abrir no Maps',cal:'Pôr no Google Agenda',
   calText:'Cada casa leva uma comida e uma brincadeira de Natal. ',
@@ -35,7 +35,7 @@ pt:{
   days:d=>`Faltam ${d} dias`,hours:h=>`Faltam ${h} horas`,now:'Já começou! Chegou, vai comendo.',after:'Obrigado por virem!',
   foot1:'Chegou, vai comendo.',foot2:'Até quinta! Aline, Henrique e Mia',foot3:'Página feita com carinho por Túlio e Edyta'},
 en:{
-  lang:'Português',langA:'Mudar para português',
+  lang:'🇧🇷 Português',langA:'Mudar para português',
   art:"You're invited to Christmas at Mia's house: Aline and Henrique in Santa hats and Mia in a reindeer headband giving a thumbs up, framed by holly, fairy lights and orange slices",
   when:'Thursday 24 December, from 18:00',findPlace:'Finding the address…',askPlace:'Ask Aline for the address.',map:'Open in Maps',cal:'Add to Google Calendar',
   calText:'Every household brings one dish and one Christmas game. ',
